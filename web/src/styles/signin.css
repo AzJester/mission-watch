@@ -1,0 +1,137 @@
+@import './base.css';
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  /* A faint graticule, the lines of latitude and longitude on a chart. */
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: center;
+  background-color: var(--page);
+}
+
+#signin {
+  width: min(100%, 26rem);
+}
+
+.card {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem;
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-stretch: var(--narrow);
+  font-weight: 700;
+  font-size: var(--step-2);
+  letter-spacing: 0.01em;
+}
+
+.brand svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+}
+
+.card h1 {
+  font-stretch: var(--narrow);
+  font-size: var(--step-3);
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.card p {
+  color: var(--ink-2);
+  max-width: 34ch;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.code-input {
+  font-size: var(--step-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.35em;
+  text-align: center;
+  min-height: 3.5rem;
+  padding-left: 0.35em;
+}
+
+.qr {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  background: var(--page);
+}
+
+.qr img {
+  width: 11rem;
+  height: 11rem;
+  background: #fff;
+  padding: 0.4rem;
+  border-radius: var(--radius);
+}
+
+.qr code {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+  text-align: center;
+  color: var(--ink);
+}
+
+.steps {
+  display: grid;
+  gap: 0.5rem;
+  counter-reset: step;
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+}
+
+.steps li::before {
+  content: counter(step) '.';
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.linkish {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.small {
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}

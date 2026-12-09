@@ -410,7 +410,8 @@ export const orbitalFeed: FeedDefinition<OrbitalData> = {
     };
     const stations = await attempt('stations', async () => parseStations(await context.json(`${CELESTRAK}/NORAD/elements/gp.php?GROUP=stations&FORMAT=json`)));
     const recent = await attempt('new objects', async () => parseNewObjects(await context.json(`${CELESTRAK}/NORAD/elements/gp.php?GROUP=last-30-days&FORMAT=json`)));
-    const approaches = await attempt('close approaches', async () => parseCloseApproaches(await context.text(`${CELESTRAK}/SOCRATES/sort-minRange.csv`, { accept: 'text/csv' })));
+    // Asking for text/csv by name gets HTTP 406 here, so any type is accepted.
+    const approaches = await attempt('close approaches', async () => parseCloseApproaches(await context.text(`${CELESTRAK}/SOCRATES/sort-minRange.csv`, { accept: '*/*' })));
     if (stations === null && recent === null && approaches === null) throw new Error('CelesTrak did not answer');
     lastOrbital = assembleOrbital({ stations, recent, approaches }, lastOrbital);
     return lastOrbital;

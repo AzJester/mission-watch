@@ -1,0 +1,1 @@
+{"gauge":{"observed":{"action":34,"low_threshold":32,"major":8,"minor":3,"moderate":1,"no_flooding":7180,"not_defined":4184,"obs_not_current":961,"out_of_service":786},"forecast":{"action":41,"fcst_not_current":10157,"low_threshold":6,"major":5,"minor":14,"moderate":1,"no_flooding":1810,"not_defined":369,"out_of_service":786}}}

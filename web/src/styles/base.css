@@ -1,0 +1,229 @@
+/* Tokens and resets shared by the sign-in page and the app. */
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  color-scheme: dark;
+
+  /* Night chart: deep water, slightly lighter land, pale ink. */
+  --page: #0b1522;
+  --surface: #111d2e;
+  --raised: #172740;
+  --rule: #22344e;
+  --rule-strong: #34496a;
+  --ink: #e8eef6;
+  --ink-2: #a6b4c6;
+  --ink-3: #8494a8;
+
+  /* Magenta is the overprint colour on aeronautical charts: it marks what needs attention. */
+  --accent: #ec5fa4;
+  --accent-ink: #f58bbf;
+  --on-accent: #0b1522;
+
+  /* Status. Reserved for state, never used as a series colour. */
+  --good: #0aac23;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+  --critical-ink: #f0686a;
+
+  /* Map and chart series, in fixed order. Measured against these surfaces. */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --grid: #1f3048;
+  --axis: #3a4f6e;
+
+  /* Drought classes, least to most severe. */
+  --ramp-1: #6b4a1c;
+  --ramp-2: #96661f;
+  --ramp-3: #c08424;
+  --ramp-4: #e3a63a;
+  --ramp-5: #f7cf7a;
+
+  --font: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --narrow: 78%;
+
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.0625rem;
+  --step-2: 1.3125rem;
+  --step-3: 1.75rem;
+  --step-4: 2.5rem;
+  --step-5: 3.5rem;
+
+  --gap: 1rem;
+  --radius: 3px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* A hidden element stays hidden even when its class sets a display value. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-family: var(--font);
+  font-size: 100%;
+  line-height: 1.45;
+  background: var(--page);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-size: var(--step-0);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent-ink);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.narrow {
+  font-stretch: var(--narrow);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.button[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.button--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.button--primary:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: var(--on-accent);
+}
+
+.button--quiet {
+  background: transparent;
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  font-weight: 500;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field > label,
+.field > .label {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--page);
+  color: var(--ink);
+}
+
+.input:hover {
+  border-color: var(--ink-3);
+}
+
+.notice {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--warning);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: var(--step--1);
+}
+
+.notice--error {
+  border-left-color: var(--critical);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
